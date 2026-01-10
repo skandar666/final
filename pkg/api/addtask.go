@@ -13,13 +13,13 @@ import (
 
 func TaskHandler(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
-	case http.MethodPost:
-		GetTaskHandlerId(w, r)
-	case http.MethodPut:
-		DeleteTaskHandler(w, r)
 	case http.MethodGet:
-		UpdateTaskHandler(w, r)
+		GetTaskHandlerId(w, r)
 	case http.MethodDelete:
+		DeleteTaskHandler(w, r)
+	case http.MethodPut:
+		UpdateTaskHandler(w, r)
+	case http.MethodPost:
 		AddTaskHandler(w, r)
 	default:
 		http.Error(w, "incorrect method", http.StatusMethodNotAllowed)
